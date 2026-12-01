@@ -1,0 +1,10 @@
+# Repository for solutions to Advent of Code 2026
+Includes personal implementations for Advent of Code 2026 problems.
+
+## Puzzles
+In `src/main/resources/` you will find both the input data for each day and an output showing the performance of different solutions. The solution itself is not saved (although produced by the program) to keep with the spirit of the competition.
+
+Some days may contain multiple solutions, which are compared using the timings showcased in the output folder.
+
+## Generative AI (non) use disclaimer
+All solutions are written entirely by hand, with no input from AI, this project is meant to refresh and test my personal knowledge. Using generative AI would defeat this purpose.
