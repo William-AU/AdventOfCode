@@ -39,7 +39,6 @@ public class Timer {
                 max = duration;
             }
             totalDuration.plus(duration);
-            System.out.println("Timed method took: " + duration.toNanos() + "ns");
         }
 
         return new TimingResult(
@@ -56,9 +55,7 @@ public class Timer {
         double totalTimeMs = 0.0;
         for (Duration run : runs) {
             totalTimeMs += run.toNanos() / 1_000_000.0;
-            System.out.println("Run took: " + run.toNanos() / 1_000_000.0 + "ms");
         }
-        System.out.println("TotalTimeMs: " + totalTimeMs);
         return totalTimeMs / BASE_ITERATIONS;
     }
 }

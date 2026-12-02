@@ -9,14 +9,23 @@ import java.util.*;
 public class Main {
     public static void main() {
         List<Integer> ids = InputReader.readIntList("day1");
-        Timer.TimingResult time = Timer.time(() -> findMostCommonIdNaive(new ArrayList<>(ids)), "Naïve");
-        System.out.println("___SOLUTION___");
+        Timer.TimingResult time1 = Timer.time(() -> findMostCommonIdNaive(new ArrayList<>(ids)), "Naïve (Part 1)");
+        System.out.println("___PART 1___");
         System.out.println(findMostCommonIdNaive(ids));
-        System.out.println("______________");
-        OutputWriter.writeTimingResults("day1", Collections.singletonList(time));
+        System.out.println("_____________");
+
+        Timer.TimingResult time2 = Timer.time(() -> findLeastCommonIdNaive(new ArrayList<>(ids)), "Naïve (Part 2)");
+        System.out.println("___PART 2___");
+        System.out.println(findLeastCommonIdNaive(ids));
+        System.out.println("_____________");
+
+        OutputWriter.writeTimingResults("day1", new ArrayList<>() {{
+            add(time1);
+            add(time2);
+        }});
     }
 
-    private static int findMostCommonIdNaive(List<Integer> ids) {
+    private static Map<Integer, Integer> extractOccuranceMap(List<Integer> ids) {
         Map<Integer, Integer> results = new HashMap<>();
         for (Integer id : ids) {
             if (results.containsKey(id)) {
@@ -25,22 +34,42 @@ public class Main {
                 results.put(id, 1);
             }
         }
+        return results;
+    }
+
+    private static int findLeastCommonIdNaive(List<Integer> ids) {
+        Map<Integer, Integer> results = extractOccuranceMap(ids);
         int result = 0;
         for (int i = 0; i < 3; i++) {
-            Map.Entry<Integer, Integer> maxEntry = findMaxEntry(results);
+            Map.Entry<Integer, Integer> minEntry = findEntry(results, (existingValue, newValue) -> newValue < existingValue);
+            result = result == 0 ? minEntry.getKey() : result * minEntry.getKey();
+            results.remove(minEntry.getKey());
+        }
+        return result;
+    }
+
+    private static int findMostCommonIdNaive(List<Integer> ids) {
+        Map<Integer, Integer> results = extractOccuranceMap(ids);
+        int result = 0;
+        for (int i = 0; i < 3; i++) {
+            Map.Entry<Integer, Integer> maxEntry = findEntry(results, (existingValue, newValue) -> newValue > existingValue);
             result = result == 0 ? maxEntry.getKey() : result * maxEntry.getKey();
             results.remove(maxEntry.getKey());
         }
         return result;
     }
 
-    private static Map.Entry<Integer, Integer> findMaxEntry(Map<Integer, Integer> map) {
-        Map.Entry<Integer, Integer> maxEntry = null;
+    private static Map.Entry<Integer, Integer> findEntry(Map<Integer, Integer> map, Comparitor comparitor) {
+        Map.Entry<Integer, Integer> existingEntry = null;
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-            if (maxEntry == null || entry.getValue() > maxEntry.getValue()) {
-                maxEntry = entry;
+            if (existingEntry == null || comparitor.compare(existingEntry.getValue(), entry.getValue())) {
+                existingEntry = entry;
             }
         }
-        return maxEntry;
+        return existingEntry;
+    }
+
+    private interface Comparitor {
+        boolean compare(int existingValue, int newValue);
     }
 }
