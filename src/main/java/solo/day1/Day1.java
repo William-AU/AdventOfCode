@@ -6,7 +6,7 @@ import solo.util.Timer;
 
 import java.util.*;
 
-public class Main {
+public class Day1 {
     public static void main() {
         List<Integer> ids = InputReader.readIntList("day1");
         Timer.TimingResult time1 = Timer.time(() -> findMostCommonIdNaive(new ArrayList<>(ids)), "Naïve (Part 1)");

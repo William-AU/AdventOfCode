@@ -13,7 +13,7 @@ public class OutputWriter {
         for (Timer.TimingResult time : times) {
             content.append(prefix);
             content.append(time.toString());
-            prefix = "\n";
+            prefix = "\n\n";
         }
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(path));

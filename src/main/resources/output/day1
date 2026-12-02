@@ -1,6 +1,7 @@
 Naïve (Part 1)
 Number of runs: 100
-Average duration: 0.3854369999999999ms, (min 0.1301ms, max 1.9744ms)
+Average duration: 0.3632789999999999ms, (min 0.137ms, max 1.772ms)
+
 Naïve (Part 2)
 Number of runs: 100
-Average duration: 0.2828380000000001ms, (min 0.0817ms, max 1.6707ms)
+Average duration: 0.2664249999999999ms, (min 0.0805ms, max 1.5314ms)

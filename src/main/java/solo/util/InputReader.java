@@ -7,10 +7,29 @@ import java.util.List;
 import java.util.Scanner;
 
 public class InputReader {
-    public static List<Integer> readIntList(String fileName) {
-        String path = "src/main/resources/input/" + fileName;
+    private static final String basePath = "src/main/resources/input/";
+    public static String readAsSingleString(String fileName) {
+        String path = basePath + fileName;
         File toRead = new File(path);
-        System.out.println("Working Directory = " + System.getProperty("user.dir"));
+        StringBuilder result = new StringBuilder();
+        try (Scanner reader = new Scanner(toRead)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine().replace("\n", "");
+                if (!line.isBlank()) {
+                    result.append(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Failed to read file");
+            e.printStackTrace();
+        }
+
+        return result.toString();
+    }
+
+    public static List<Integer> readIntList(String fileName) {
+        String path = basePath + fileName;
+        File toRead = new File(path);
         List<Integer> result = new ArrayList<>();
         try (Scanner reader = new Scanner(toRead)) {
             while (reader.hasNextLine()) {
@@ -24,4 +43,5 @@ public class InputReader {
         }
         return result;
     }
+
 }
