@@ -1,0 +1,7 @@
+Naive (Part 1)
+Number of runs: 100
+Average duration: 14.142860000000008ms, (min 11.3424ms, max 95.9552ms)
+
+Naive (Part 2)
+Number of runs: 100
+Average duration: 811.3176419999996ms, (min 719.1613ms, max 1032.3364ms)

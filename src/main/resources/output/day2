@@ -1,7 +1,7 @@
 Modulo (Part 1)
 Number of runs: 100
-Average duration: 0.05154300000000002ms, (min 0.0096ms, max 0.132ms)
+Average duration: 0.052901000000000024ms, (min 0.0097ms, max 0.1386ms)
 
 Simple Count (Part 2)
 Number of runs: 100
-Average duration: 0.23357599999999998ms, (min 0.043ms, max 0.677ms)
+Average duration: 0.24854600000000007ms, (min 0.0434ms, max 0.6921ms)

@@ -8,6 +8,26 @@ import java.util.Scanner;
 
 public class InputReader {
     private static final String basePath = "src/main/resources/input/";
+
+    public static List<String> readAsStringList(String fileName) {
+        String path = basePath + fileName;
+        File toRead = new File(path);
+        List<String> result = new ArrayList<>();
+        try (Scanner reader = new Scanner(toRead)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine().replace("\n", "");
+                if (!line.isBlank()) {
+                    result.add(line);
+                }
+            }
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("Failed to read file");
+            e.printStackTrace();
+        }
+        return result;
+    }
+
     public static String readAsSingleString(String fileName) {
         String path = basePath + fileName;
         File toRead = new File(path);
